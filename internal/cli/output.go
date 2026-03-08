@@ -59,6 +59,9 @@ func printPlain(w io.Writer, value any) error {
 			_, _ = fmt.Fprintf(w, "%s\t%s\t%s\t%s\t%s\t%s\t%s\n", formatTime(row.CreatedAt), row.GuildID, row.ChannelID, row.AuthorID, row.TargetType, row.TargetID, row.Content)
 		}
 		return nil
+	case []topicResult:
+		printTopicsPlain(w, v)
+		return nil
 	default:
 		return fmt.Errorf("no plain printer")
 	}
@@ -80,6 +83,7 @@ Commands:
   sql
   members
   channels
+  topics
   status
   doctor
 `)
@@ -139,6 +143,8 @@ func printHuman(w io.Writer, value any) error {
 			_, _ = fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", row.GuildID, row.ID, row.Kind, row.Name)
 		}
 		return tw.Flush()
+	case []topicResult:
+		return printTopics(w, v)
 	case map[string]any:
 		keys := make([]string, 0, len(v))
 		for key := range v {
