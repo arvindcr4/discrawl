@@ -77,9 +77,11 @@ Commands:
   search
   messages
   mentions
+  export
   sql
   members
   channels
+  dashboard
   status
   doctor
 `)
