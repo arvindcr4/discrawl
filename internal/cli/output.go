@@ -80,6 +80,7 @@ Commands:
   sql
   members
   channels
+  diff
   status
   doctor
 `)
