@@ -77,9 +77,12 @@ Commands:
   search
   messages
   mentions
+  analytics
   sql
   members
   channels
+  sentiment
+  dashboard
   status
   doctor
 `)
@@ -99,6 +102,8 @@ func printHuman(w io.Writer, value any) error {
 	case syncer.SyncStats:
 		_, err := fmt.Fprintf(w, "guilds=%d channels=%d threads=%d members=%d messages=%d\n", v.Guilds, v.Channels, v.Threads, v.Members, v.Messages)
 		return err
+	case store.Analytics:
+		return printAnalyticsHuman(w, v)
 	case store.Status:
 		_, err := fmt.Fprintf(w, "db=%s\nguilds=%d\nchannels=%d\nthreads=%d\nmessages=%d\nmembers=%d\nembedding_backlog=%d\nlast_sync=%s\nlast_tail_event=%s\n",
 			v.DBPath, v.GuildCount, v.ChannelCount, v.ThreadCount, v.MessageCount, v.MemberCount, v.EmbeddingBacklog,
