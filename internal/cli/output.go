@@ -77,6 +77,7 @@ Commands:
   search
   messages
   mentions
+  export
   sql
   members
   channels
