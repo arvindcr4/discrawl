@@ -134,10 +134,10 @@ func (r *runtime) dispatch(rest []string) error {
 		return r.withServices(false, func() error { return r.runMembers(rest[1:]) })
 	case "channels":
 		return r.withServices(false, func() error { return r.runChannels(rest[1:]) })
+	case "sentiment":
+		return r.withServices(false, func() error { return r.runSentiment(rest[1:]) })
 	case "topics":
 		return r.withServices(false, func() error { return r.runTopics(rest[1:]) })
-	case "analytics":
-		return r.withServices(false, func() error { return r.runAnalytics(rest[1:]) })
 	case "status":
 		return r.withServices(false, func() error { return r.runStatus(rest[1:]) })
 	case "doctor":
