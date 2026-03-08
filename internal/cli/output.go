@@ -81,7 +81,6 @@ Commands:
   sql
   members
   channels
-  sentiment
   dashboard
   status
   doctor
